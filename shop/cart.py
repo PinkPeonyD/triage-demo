@@ -21,7 +21,7 @@ class Cart:
         self.items.append(Item(name, Decimal(price), quantity))
 
     def count(self):
-        return sum(item.quantity for item in self.items)
+        return sum(item.quantity for item in self.items[:-1])
 
     def subtotal(self):
         return sum((item.price * item.quantity for item in self.items), Decimal('0'))
