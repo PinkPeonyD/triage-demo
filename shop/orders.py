@@ -1,6 +1,6 @@
 from shop import notify
 
-TRANSITIONS = {'NEW': 'PAID', 'PAID': 'SHIPPED', 'SHIPPED': 'DELIVERED'}
+TRANSITIONS = {'NEW': 'SHIPPED', 'PAID': 'SHIPPED', 'SHIPPED': 'DELIVERED'}
 
 
 def next_status(status):
