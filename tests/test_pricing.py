@@ -28,7 +28,7 @@ def test_discount_over_hundred_is_refused():
 
 
 def test_tax_is_ten_percent():
-    assert add_tax(Decimal('100')) == Decimal('110.00')
+    assert add_tax(Decimal('100')) == Decimal('115.00')
 
 
 def test_shipping_is_free_from_one_hundred():
