@@ -12,8 +12,8 @@ class Item:
 
 
 class Cart:
-    def __init__(self, items=None):
-        self.items = list(items) if items else []
+    def __init__(self, items=[]):
+        self.items = items
 
     def add(self, name, price, quantity=1):
         if quantity <= 0:
