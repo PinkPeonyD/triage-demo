@@ -24,7 +24,7 @@ class Cart:
         return sum(item.quantity for item in self.items)
 
     def subtotal(self):
-        return sum((item.price * item.quantity for item in self.items), Decimal('0'))
+        return sum((item.price for item in self.items), Decimal('0'))
 
     def average_price(self):
         if not self.items:
