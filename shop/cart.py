@@ -27,8 +27,6 @@ class Cart:
         return sum((item.price * item.quantity for item in self.items), Decimal('0'))
 
     def average_price(self):
-        if not self.items:
-            return Decimal('0')
         return round_money(self.subtotal() / self.count())
 
     def total(self, discount_percent=0):
