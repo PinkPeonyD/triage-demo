@@ -32,3 +32,5 @@ jobs:
         run: sleep ${{ vars.WARMUP_SECONDS || '1' }}
       - name: Run tests
         run: pytest
+        env:
+          DB_URL: postgresql://demo:demo@localhost/demo
