@@ -23,3 +23,6 @@ def shipping_cost(subtotal):
     if subtotal >= FREE_SHIPPING_FROM:
         return Decimal('0')
     return SHIPPING_COST
+
+
+# Totals include the tax.
