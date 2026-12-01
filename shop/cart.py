@@ -16,8 +16,6 @@ class Cart:
         self.items = list(items) if items else []
 
     def add(self, name, price, quantity=1):
-        if quantity <= 0:
-            raise ValueError('quantity must be positive')
         self.items.append(Item(name, Decimal(price), quantity))
 
     def count(self):
