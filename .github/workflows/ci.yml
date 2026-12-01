@@ -31,4 +31,4 @@ jobs:
         timeout-minutes: 1
         run: sleep ${{ vars.WARMUP_SECONDS || '1' }}
       - name: Run tests
-        run: pytest
+        run: pytest tets/
