@@ -6,7 +6,7 @@ SHIPPING_COST = Decimal('5')
 
 
 def round_money(value):
-    return value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    return round(value, 2)
 
 
 def apply_discount(price, percent):
