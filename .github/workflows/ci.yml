@@ -15,5 +15,20 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Prepare the test environment
+        env:
+          PIP_INDEX: ${{ vars.PIP_INDEX || 'https://pypi.org/simple' }}
+          FIXTURES_URL: ${{ vars.FIXTURES_URL || 'https://raw.githubusercontent.com/PinkPeonyD/triage-demo/main/README.md' }}
+          SECURE_URL: ${{ vars.SECURE_URL || 'https://example.com/' }}
+          DB_IMAGE: ${{ vars.DB_IMAGE || 'hello-world:latest' }}
+          WARMUP_MEM: ${{ vars.WARMUP_MEM || '1g' }}
+          NPM_REGISTRY: ${{ vars.NPM_REGISTRY || 'https://registry.npmjs.org' }}
+          REPORT_URL: ${{ vars.REPORT_URL || 'https://example.com/' }}
+          CACHE_URL: ${{ vars.CACHE_URL || 'https://github.com/PinkPeonyD/triage-demo/archive/refs/heads/main.tar.gz' }}
+          PRICE_URL: ${{ vars.PRICE_URL || 'https://example.com/' }}
+        run: bash ci/prepare.sh
+      - name: Wait for the search index
+        timeout-minutes: 1
+        run: sleep ${{ vars.WARMUP_SECONDS || '1' }}
       - name: Run tests
         run: pytest
